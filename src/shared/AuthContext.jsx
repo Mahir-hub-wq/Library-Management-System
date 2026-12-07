@@ -5,7 +5,7 @@ const AuthContext = createContext(null);
 const SESSION_KEY = "library-auth-session";
 const TOKEN_KEY = "library-auth-token";
 
-const API_BASE = "http://localhost:3000/api/auth";
+const API_BASE = "https://backend-part-of-library-management.vercel.app/api/auth";
 
 const defaultAccounts = [];
 
