@@ -8,6 +8,7 @@ const TOKEN_KEY = "library-auth-token";
 const API_BASE = "https://backend-part-of-library-management.vercel.app/api/auth";
 
 const defaultAccounts = [];
+console.log(defaultAccounts)
 
 
 // fetching all the details that are coming from the server side
