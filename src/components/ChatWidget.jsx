@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 
-const API_URL = `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/chat`;
+const API_URL = `${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/chat`;
 
 const SUGGESTIONS = {
   user: [
@@ -51,7 +51,7 @@ export default function ChatWidget({ role = "user" }) {
         headers: {
           "Content-Type": "application/json",
           // KEEP the token line that already works in your project
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
+          Authorization: `Bearer ${localStorage.getItem("library-auth-token")}`,
         },
         // skip the greeting: the conversation must start with a user message
         body: JSON.stringify({ messages: updated.slice(1) }),
