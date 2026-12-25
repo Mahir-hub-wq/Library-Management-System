@@ -1,10 +1,20 @@
 import { useState, useRef, useEffect } from "react";
 
-const API_URL = "https://backend-part-of-library-management.vercel.app/api/chat"; // CHANGE: port 5000 if yours differs
+const API_URL = `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/chat`;
 
 const SUGGESTIONS = {
-  user: ["Which books do I have?", "When is my book due?", "Do I have any fine?"],
-  admin: ["Who is overdue?", "What has roll 1 borrowed?", "Who has the book Data Structures?"],
+  user: [
+    "Which books do I have?",
+    "Do I have any fine?",
+    "Best books for web development?",
+    "Suggest books for machine learning",
+  ],
+  admin: [
+    "Who is overdue?",
+    "What has roll 1 borrowed?",
+    "Who has the book Data Structures?",
+    "Suggest books for deep learning",
+  ],
 };
 
 export default function ChatWidget({ role = "user" }) {
@@ -16,8 +26,8 @@ export default function ChatWidget({ role = "user" }) {
       role: "assistant",
       content:
         role === "admin"
-          ? "Hi Admin! Ask about any student's books, fines or overdue issues."
-          : "Hi! Ask me about your issued books, due dates or fines.",
+          ? "Hi Admin! Ask about any student's books, fines or overdue issues, or ask me for book suggestions."
+          : "Hi! Ask me about your issued books, due dates or fines, or ask for book suggestions on any topic.",
     },
   ]);
   const bottomRef = useRef(null);
@@ -40,7 +50,8 @@ export default function ChatWidget({ role = "user" }) {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${localStorage.getItem("token")}`, // CHANGE: your token key
+          // KEEP the token line that already works in your project
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
         },
         // skip the greeting: the conversation must start with a user message
         body: JSON.stringify({ messages: updated.slice(1) }),
@@ -48,9 +59,13 @@ export default function ChatWidget({ role = "user" }) {
       const data = await res.json();
       setMessages([
         ...updated,
-        { role: "assistant", content: data.reply || data.message || "Something went wrong." },
+        {
+          role: "assistant",
+          content: data.reply || data.message || `Error ${res.status}. Please try again.`,
+        },
       ]);
-    } catch {
+    } catch (err) {
+      console.error("Chat request failed:", err);
       setMessages([...updated, { role: "assistant", content: "Network error. Please try again." }]);
     } finally {
       setLoading(false);
@@ -63,7 +78,7 @@ export default function ChatWidget({ role = "user" }) {
       <button
         onClick={() => setOpen(!open)}
         aria-label={open ? "Close chat" : "Open chat"}
-        className="fixed bottom-5 right-5 z-[1000] flex h-14 w-14 cursor-pointer items-center justify-center rounded-full border-2 border-library-gold bg-library-panel text-library-gold shadow-library-medium transition hover:bg-library-panel-soft hover:scale-105"
+        className="fixed bottom-5 right-5 z-[1000] flex h-14 w-14 cursor-pointer items-center justify-center rounded-full border-2 border-library-gold bg-library-panel text-library-gold shadow-library-medium transition hover:scale-105 hover:bg-library-panel-soft"
       >
         {open ? (
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
